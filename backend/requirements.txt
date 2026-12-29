@@ -13,3 +13,4 @@ pwdlib[argon2]
 PyJWT
 tejhq==0.11.3
 requests
+pytest
