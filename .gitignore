@@ -23,3 +23,5 @@ ml/datasets/processed/
 # System files
 .DS_Store
 Thumbs.db
+# Downloaded URL datasets
+backend/datasets/urls/tranco_top_domains.csv

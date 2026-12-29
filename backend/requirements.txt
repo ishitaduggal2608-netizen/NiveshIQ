@@ -14,3 +14,8 @@ PyJWT
 tejhq==0.11.3
 requests
 pytest
+scikit-learn
+pandas
+numpy
+joblib
+tldextract

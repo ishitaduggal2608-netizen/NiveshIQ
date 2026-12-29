@@ -9,6 +9,7 @@ from app.api.transactions import router as transactions_router
 from app.api.holdings import router as holdings_router
 from app.api.transaction_history import router as transaction_history_router
 from app.api.portfolio_summary import router as portfolio_summary_router
+from app.api.security import router as security_router
 
 app = FastAPI(
     title="NiveshIQ API",
@@ -27,6 +28,7 @@ app.include_router(transactions_router)
 app.include_router(holdings_router)
 app.include_router(transaction_history_router)
 app.include_router(portfolio_summary_router)
+app.include_router(security_router)
 
 
 @app.get("/")
