@@ -17,9 +17,20 @@ def extract_url_features(url: str) -> dict:
     if any(ord(char) < 32 for char in url):
         raise ValueError("URL contains invalid control characters.")
 
-    parsed = urlparse(
-        url if "://" in url else f"http://{url}"
-    )
+    if not url.startswith(("http://", "https://")):
+        raise ValueError("URL must start with http:// or https://")
+
+    parsed = urlparse(url)
+
+    hostname = parsed.hostname or ""
+    path = parsed.path or ""
+
+    if not hostname or "." not in hostname:
+        raise ValueError("URL must contain a valid hostname.")
+
+    if " " in hostname:
+        raise ValueError("URL hostname contains invalid spaces.")
+
 
     hostname = parsed.hostname or ""
     path = parsed.path or ""

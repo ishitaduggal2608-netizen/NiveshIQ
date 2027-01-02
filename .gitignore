@@ -25,3 +25,15 @@ ml/datasets/processed/
 Thumbs.db
 # Downloaded URL datasets
 backend/datasets/urls/tranco_top_domains.csv
+# Downloaded cybersecurity datasets
+backend/datasets/urls/tranco_top_domains.csv
+backend/datasets/urls/urlhaus_recent.csv
+backend/datasets/urls/urlhaus_recent.csv.part
+
+# Generated URL datasets
+backend/datasets/urls/url_training_dataset.csv
+backend/datasets/urls/url_training_dataset.csv.part
+
+# Local downloaded security datasets
+backend/datasets/urls/urlhaus_recent.csv
+backend/datasets/urls/tranco_top_domains.csv

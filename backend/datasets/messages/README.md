@@ -1,34 +1,52 @@
 
-# SMS Spam Detection Dataset
+# NiveshIQ URL Detection Dataset
 
-## Dataset
-UCI SMS Spam Collection
+## 1. Tranco
 
-## Original source
-https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+File: `tranco_top_domains.csv`
 
-## Citation
-Almeida, T. and Hidalgo, J. (2011).
-SMS Spam Collection.
-UCI Machine Learning Repository.
-https://doi.org/10.24432/C5CC84
+Source: https://tranco-list.eu/
 
-## License
-Creative Commons Attribution 4.0 International (CC BY 4.0).
+Contains ranked popular domains.
 
-## Description
-The dataset contains 5,574 labelled SMS messages.
+Important:
+- These domains are candidate benign samples.
+- Popularity does not prove that a domain is safe.
+- The list must not be treated as verified ground truth.
 
-Labels:
-- ham: legitimate message
-- spam: spam message
+## 2. URLhaus
 
-## Intended use
-Baseline text classification for NiveshIQ's
-financial scam detection module.
+File: `urlhaus_recent.csv`
 
-## Limitations
-The dataset is not specifically designed for
-Indian banking, UPI, investment or financial fraud.
-Model predictions must not be treated as proof
-that a message is safe or fraudulent.
+Source: https://urlhaus.abuse.ch/
+
+Contains URLs reported to URLhaus as malware distribution indicators.
+
+API documentation:
+https://urlhaus.abuse.ch/api/
+
+Authentication:
+An abuse.ch Auth-Key is required.
+
+Important:
+- URLhaus primarily focuses on malware distribution.
+- Its labels do not represent every phishing or fraudulent website.
+- A listed URL is a threat intelligence indicator, not proof that it remains malicious.
+- URL status and date-added information should be retained.
+
+## 3. Data handling
+
+- Never visit downloaded URLs.
+- Never download or execute malware payloads.
+- Do not expose authentication keys.
+- Keep raw datasets out of Git.
+- Record dataset download dates.
+- Remove duplicate URLs before model training.
+
+## 4. Model limitations
+
+Tranco domains are candidate benign examples, not guaranteed safe examples.
+
+URLhaus entries represent malware-related indicators, not a complete phishing dataset.
+
+Training and evaluation must account for these differences.
